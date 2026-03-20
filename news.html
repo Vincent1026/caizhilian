@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业资讯 - 材智链</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #f8fafc 100%);
+        }
+        
+        .news-card {
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+        }
+
+        /* 时间轴样式 */
+        .timeline-container {
+            position: relative;
+        }
+
+        /* 时间轴竖线 */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 112px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #2563eb 0%, #93c5fd 60%, transparent 100%);
+        }
+
+        @media (max-width: 640px) {
+            .timeline-container::before {
+                left: 20px;
+            }
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 152px;
+            padding-bottom: 32px;
+        }
+
+        @media (max-width: 640px) {
+            .timeline-item {
+                padding-left: 48px;
+            }
+        }
+
+        /* 时间轴节点圆点 */
+        .timeline-dot {
+            position: absolute;
+            left: 105px;
+            top: 20px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 3px #bfdbfe;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: #1d4ed8;
+            box-shadow: 0 0 0 5px #bfdbfe;
+            transform: scale(1.15);
+        }
+
+        @media (max-width: 640px) {
+            .timeline-dot {
+                left: 13px;
+            }
+        }
+
+        /* 时间标签 */
+        .timeline-date {
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 96px;
+            text-align: right;
+        }
+
+        @media (max-width: 640px) {
+            .timeline-date {
+                display: none;
+            }
+        }
+
+        /* 时间轴连接线 */
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .filter-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .filter-btn.active {
+            background: #2563eb;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .tag-badge {
+            transition: all 0.2s ease;
+        }
+        
+        .tag-badge:hover {
+            transform: scale(1.05);
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%);
+            padding: 0 2px;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .news-item {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="fixed top-4 left-4 right-4 z-50">
+        <div class="glass rounded-lg px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="preview.html" class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">材</span>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-900">材智链</span>
+                </a>
+                
+                <!-- 返回按钮 -->
+                <a href="preview.html" class="hidden sm:flex items-center text-gray-700 hover:text-blue-600 transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
+                    返回首页
+                </a>
+                
+                <!-- 移动端菜单 -->
+                <button class="sm:hidden p-2 hover:bg-gray-100 rounded-md">
+                    <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="pt-32 pb-8 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">行业资讯</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                掌握新材料行业最新动态，洞察产业发展趋势
+            </p>
+            
+            <!-- 统计信息 -->
+            <div class="flex justify-center gap-8 mt-8 text-sm text-gray-600">
+                <div class="flex items-center">
+                    <i data-lucide="file-text" class="w-4 h-4 mr-2 text-blue-600"></i>
+                    共 <span class="font-semibold text-blue-600">156</span> 篇资讯
+                </div>
+                <div class="flex items-center">
+                    <i data-lucide="clock" class="w-4 h-4 mr-2 text-blue-600"></i>
+                    今日更新 <span class="font-semibold text-blue-600">8</span> 篇
+                </div>
+                <div class="flex items-center">
+                    <i data-lucide="eye" class="w-4 h-4 mr-2 text-blue-600"></i>
+                    累计浏览 <span class="font-semibold text-blue-600">1.2万</span> 次
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 搜索和筛选区域 -->
+    <section class="py-8 px-4 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto">
+            <!-- 搜索框 -->
+            <div class="relative max-w-2xl mx-auto mb-6">
+                <i data-lucide="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="搜索资讯标题、内容或标签..." 
+                    class="search-input w-full pl-12 pr-4 py-4 border border-gray-200 rounded-lg text-base focus:border-blue-500 focus:outline-none"
+                    oninput="filterNews()"
+                >
+            </div>
+            
+            <!-- 分类筛选 -->
+            <div class="flex flex-wrap gap-2 justify-center mb-4">
+                <span class="text-sm text-gray-600 py-2 font-medium">分类:</span>
+                <button 
+                    class="filter-btn active px-4 py-2 rounded-full text-sm font-medium border border-gray-200"
+                    onclick="filterByCategory('全部', this)"
+                >
+                    全部
+                </button>
+                <button 
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-gray-200 hover:bg-gray-50"
+                    onclick="filterByCategory('行业动态', this)"
+                >
+                    行业动态
+                </button>
+                <button 
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-gray-200 hover:bg-gray-50"
+                    onclick="filterByCategory('技术前沿', this)"
+                >
+                    技术前沿
+                </button>
+                <button 
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-gray-200 hover:bg-gray-50"
+                    onclick="filterByCategory('会议活动', this)"
+                >
+                    会议活动
+                </button>
+                <button 
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-gray-200 hover:bg-gray-50"
+                    onclick="filterByCategory('技术应用', this)"
+                >
+                    技术应用
+                </button>
+                <button 
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-gray-200 hover:bg-gray-50"
+                    onclick="filterByCategory('政策解读', this)"
+                >
+                    政策解读
+                </button>
+                <button 
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium border border-gray-200 hover:bg-gray-50"
+                    onclick="filterByCategory('科研进展', this)"
+                >
+                    科研进展
+                </button>
+            </div>
+            
+            <!-- 热门标签 -->
+            <div class="flex flex-wrap gap-2 justify-center items-center">
+                <span class="text-sm text-gray-600 py-2 font-medium">热门标签:</span>
+                <button class="tag-badge px-3 py-1.5 bg-gray-100 text-gray-700 rounded-full text-xs font-medium border border-gray-200" onclick="filterByTag(this)">
+                    石墨烯
+                </button>
+                <button class="tag-badge px-3 py-1.5 bg-gray-100 text-gray-700 rounded-full text-xs font-medium border border-gray-200" onclick="filterByTag(this)">
+                    纳米材料
+                </button>
+                <button class="tag-badge px-3 py-1.5 bg-gray-100 text-gray-700 rounded-full text-xs font-medium border border-gray-200" onclick="filterByTag(this)">
+                    复合材料
+                </button>
+                <button class="tag-badge px-3 py-1.5 bg-gray-100 text-gray-700 rounded-full text-xs font-medium border border-gray-200" onclick="filterByTag(this)">
+                    3D打印
+                </button>
+                <button class="tag-badge px-3 py-1.5 bg-gray-100 text-gray-700 rounded-full text-xs font-medium border border-gray-200" onclick="filterByTag(this)">
+                    绿色材料
+                </button>
+                <button class="tag-badge px-3 py-1.5 bg-gray-100 text-gray-700 rounded-full text-xs font-medium border border-gray-200" onclick="filterByTag(this)">
+                    智能材料
+                </button>
+                <button class="tag-badge px-3 py-1.5 bg-gray-100 text-gray-700 rounded-full text-xs font-medium border border-gray-200" onclick="filterByTag(this)">
+                    生物医用
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 筛选结果提示 -->
+    <section id="filterResult" class="py-4 px-4 bg-blue-50 hidden">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center text-sm text-blue-700">
+                <i data-lucide="filter" class="w-4 h-4 mr-2"></i>
+                <span id="filterText">筛选结果</span>
+                <button onclick="clearFilter()" class="ml-4 text-blue-600 hover:text-blue-800 underline">
+                    清除筛选
+                </button>
+            </div>
+            <div class="text-sm text-gray-600">
+                找到 <span id="resultCount" class="font-semibold text-blue-600">0</span> 篇资讯
+            </div>
+        </div>
+    </section>
+
+    <!-- 资讯列表 -->
+    <section class="py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- 置顶推荐 -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-500 mr-2"></i>
+                        <h2 class="text-lg font-semibold text-gray-900">置顶推荐</h2>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 mb-6 text-white">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-medium">
+                                    行业报告
+                                </span>
+                                <span class="px-3 py-1 bg-yellow-400 text-yellow-900 rounded-full text-xs font-medium">
+                                    置顶
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">2024年新材料行业发展趋势深度分析报告</h3>
+                            <p class="text-blue-100 mb-4 max-w-3xl">本报告深入分析当前新材料行业的技术突破、市场机遇和政策导向，重点关注石墨烯、纳米材料、复合材料等前沿领域的发展态势...</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center text-sm text-blue-100">
+                                    <i data-lucide="user" class="w-4 h-4 mr-1"></i>
+                                    <span>材智链编辑部</span>
+                                    <span class="mx-2">|</span>
+                                    <i data-lucide="calendar" class="w-4 h-4 mr-1"></i>
+                                    <span>2024-01-15</span>
+                                </div>
+                                <button class="bg-white text-blue-600 hover:bg-gray-100 px-6 py-2 rounded-md text-sm font-medium transition flex items-center">
+                                    阅读全文
+                                    <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 时间轴资讯列表 -->
+            <div id="newsList" class="timeline-container max-w-4xl mx-auto">
+
+                <!-- 时间轴条目 1 -->
+                <div class="timeline-item news-item" data-category="行业动态" data-tags="行业报告,趋势分析,政策解读" style="animation-delay: 0.1s;">
+                    <div class="timeline-date">
+                        <div class="text-xs font-semibold text-blue-600">2026-03-19</div>
+                        <div class="text-xs text-gray-400">3小时前</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="news-card bg-white rounded-xl border border-gray-100 p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">行业动态</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">行业报告</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">趋势分析</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">政策解读</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition leading-snug">2024年新材料行业发展趋势报告</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">深入分析当前新材料行业的技术突破、市场机遇和政策导向，为企业和投资者提供全面参考，重点关注高性能合金及复合材料的市场前景。</p>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                <span>材智链编辑部</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i>1.2k</span>
+                                <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i>89</span>
+                                <span class="text-blue-500 font-medium hover:text-blue-700 cursor-pointer">阅读全文 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间轴条目 2 -->
+                <div class="timeline-item news-item" data-category="技术前沿" data-tags="石墨烯,电子应用,技术创新" style="animation-delay: 0.15s;">
+                    <div class="timeline-date">
+                        <div class="text-xs font-semibold text-blue-600">2026-03-18</div>
+                        <div class="text-xs text-gray-400">1天前</div>
+                    </div>
+                    <div class="timeline-dot" style="background:#16a34a;box-shadow:0 0 0 3px #bbf7d0;"></div>
+                    <div class="news-card bg-white rounded-xl border border-gray-100 p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">技术前沿</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">石墨烯</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">电子应用</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">技术创新</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition leading-snug">石墨烯新材料在电子领域的应用突破</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">最新研究显示，石墨烯在电子器件领域的应用取得重大进展，导电性能提升300%，有望带来革命性变革并大幅降低芯片能耗。</p>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                <span>张教授</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i>856</span>
+                                <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i>72</span>
+                                <span class="text-blue-500 font-medium hover:text-blue-700 cursor-pointer">阅读全文 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间轴条目 3 -->
+                <div class="timeline-item news-item" data-category="会议活动" data-tags="展会,国际交流,产品展示" style="animation-delay: 0.2s;">
+                    <div class="timeline-date">
+                        <div class="text-xs font-semibold text-blue-600">2026-03-17</div>
+                        <div class="text-xs text-gray-400">2天前</div>
+                    </div>
+                    <div class="timeline-dot" style="background:#9333ea;box-shadow:0 0 0 3px #e9d5ff;"></div>
+                    <div class="news-card bg-white rounded-xl border border-gray-100 p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">会议活动</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">展会</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">国际交流</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">产品展示</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition leading-snug">2024国际新材料博览会即将开幕</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">全球领先的新材料企业将齐聚一堂，展示最新产品和技术成果。本届博览会将有来自35个国家的500余家企业参展，预计吸引超过10万名专业观众。</p>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                <span>材智链编辑部</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i>1.5k</span>
+                                <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i>124</span>
+                                <span class="text-blue-500 font-medium hover:text-blue-700 cursor-pointer">阅读全文 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间轴条目 4 -->
+                <div class="timeline-item news-item" data-category="技术应用" data-tags="复合材料,绿色建筑,环保" style="animation-delay: 0.25s;">
+                    <div class="timeline-date">
+                        <div class="text-xs font-semibold text-blue-600">2026-03-16</div>
+                        <div class="text-xs text-gray-400">3天前</div>
+                    </div>
+                    <div class="timeline-dot" style="background:#ea580c;box-shadow:0 0 0 3px #fed7aa;"></div>
+                    <div class="news-card bg-white rounded-xl border border-gray-100 p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-medium">技术应用</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">复合材料</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">绿色建筑</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">环保</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition leading-snug">新型复合材料助力绿色建筑发展</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">环保、高强度的新型复合材料在建筑领域得到广泛应用，推动绿色建筑发展。与传统材料相比，新型复合材料可减少碳排放约40%，使用寿命提升一倍。</p>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                <span>李工程师</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i>634</span>
+                                <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i>56</span>
+                                <span class="text-blue-500 font-medium hover:text-blue-700 cursor-pointer">阅读全文 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间轴条目 5 -->
+                <div class="timeline-item news-item" data-category="政策解读" data-tags="政策,产业发展,扶持措施" style="animation-delay: 0.3s;">
+                    <div class="timeline-date">
+                        <div class="text-xs font-semibold text-blue-600">2026-03-14</div>
+                        <div class="text-xs text-gray-400">5天前</div>
+                    </div>
+                    <div class="timeline-dot" style="background:#dc2626;box-shadow:0 0 0 3px #fecaca;"></div>
+                    <div class="news-card bg-white rounded-xl border border-gray-100 p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium">政策解读</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">政策</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">产业发展</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">扶持措施</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition leading-snug">我国新材料产业发展迎来政策红利期</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">国家出台多项扶持政策，新材料产业迎来重要发展机遇。工信部明确将高性能纤维、先进陶瓷等六大领域列为重点支持方向，并提供专项资金支持。</p>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                <span>材智链编辑部</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i>2.1k</span>
+                                <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i>198</span>
+                                <span class="text-blue-500 font-medium hover:text-blue-700 cursor-pointer">阅读全文 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间轴条目 6 -->
+                <div class="timeline-item news-item" data-category="科研进展" data-tags="纳米材料,医疗应用,创新研究" style="animation-delay: 0.35s;">
+                    <div class="timeline-date">
+                        <div class="text-xs font-semibold text-blue-600">2026-03-12</div>
+                        <div class="text-xs text-gray-400">1周前</div>
+                    </div>
+                    <div class="timeline-dot" style="background:#0891b2;box-shadow:0 0 0 3px #a5f3fc;"></div>
+                    <div class="news-card bg-white rounded-xl border border-gray-100 p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-xs font-medium">科研进展</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">纳米材料</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">医疗应用</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">创新研究</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition leading-snug">纳米材料在医疗领域的新进展</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">纳米材料在医疗器械和药物传递系统中的应用取得新突破。清华大学研究团队成功研制出新型靶向纳米载体，可将药物精准输送至肿瘤病灶，副作用大幅降低。</p>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                <span>王研究员</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i>987</span>
+                                <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i>85</span>
+                                <span class="text-blue-500 font-medium hover:text-blue-700 cursor-pointer">阅读全文 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间轴条目 7 -->
+                <div class="timeline-item news-item" data-category="行业动态" data-tags="智能材料,传感器,物联网" style="animation-delay: 0.4s;">
+                    <div class="timeline-date">
+                        <div class="text-xs font-semibold text-blue-600">2026-03-08</div>
+                        <div class="text-xs text-gray-400">11天前</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="news-card bg-white rounded-xl border border-gray-100 p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">行业动态</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">智能材料</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">传感器</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">物联网</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition leading-snug">智能材料与物联网融合开创新应用场景</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">具有自感知、自适应能力的智能材料与物联网技术深度融合，在智能建筑、工业监测、可穿戴设备等多个领域催生出全新应用场景。</p>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                <span>刘博士</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i>743</span>
+                                <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i>61</span>
+                                <span class="text-blue-500 font-medium hover:text-blue-700 cursor-pointer">阅读全文 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间轴条目 8 -->
+                <div class="timeline-item news-item" data-category="科研进展" data-tags="3D打印,生物医用,创新研究" style="animation-delay: 0.45s;">
+                    <div class="timeline-date">
+                        <div class="text-xs font-semibold text-blue-600">2026-03-05</div>
+                        <div class="text-xs text-gray-400">2周前</div>
+                    </div>
+                    <div class="timeline-dot" style="background:#0891b2;box-shadow:0 0 0 3px #a5f3fc;"></div>
+                    <div class="news-card bg-white rounded-xl border border-gray-100 p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-xs font-medium">科研进展</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">3D打印</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">生物医用</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">创新研究</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition leading-snug">3D打印生物材料突破人工骨骼制备技术</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">国内科研团队利用3D打印技术成功制备高仿真人工骨骼，与真实骨骼的力学性能吻合度达95%以上，临床应用前景广阔，有望改变骨科治疗方式。</p>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                <span>陈教授</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i>1.1k</span>
+                                <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i>103</span>
+                                <span class="text-blue-500 font-medium hover:text-blue-700 cursor-pointer">阅读全文 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- 无结果提示 -->
+            <div id="noResults" class="hidden text-center py-16">
+                <i data-lucide="search" class="w-16 h-16 mx-auto text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">没有找到相关资讯</h3>
+                <p class="text-gray-600 mb-4">试试调整搜索条件或筛选器</p>
+                <button onclick="clearFilter()" class="px-6 py-2 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 rounded-md text-sm font-medium transition">
+                    清除筛选
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 加载更多 -->
+    <section class="py-8 px-4 text-center">
+        <div class="max-w-7xl mx-auto">
+            <button class="px-8 py-3 bg-white border-2 border-blue-600 text-blue-600 hover:bg-blue-50 rounded-md text-sm font-medium transition flex items-center justify-center mx-auto">
+                加载更多资讯
+                <i data-lucide="arrow-down" class="w-4 h-4 ml-2"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- 返回顶部 -->
+    <button 
+        id="backToTop"
+        onclick="scrollToTop()"
+        class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition opacity-0 invisible"
+    >
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+        
+        // 筛选状态
+        let currentCategory = '全部';
+        let currentTag = null;
+        let searchQuery = '';
+        
+        // 筛选资讯
+        function filterNews() {
+            const searchInput = document.getElementById('searchInput');
+            searchQuery = searchInput.value.toLowerCase();
+            
+            applyFilters();
+        }
+        
+        // 按分类筛选
+        function filterByCategory(category, element) {
+            currentCategory = category;
+            currentTag = null;
+            
+            // 更新按钮状态
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            // 重置标签按钮
+            document.querySelectorAll('.tag-badge').forEach(badge => {
+                badge.classList.remove('bg-blue-100', 'text-blue-700');
+                badge.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            
+            applyFilters();
+        }
+        
+        // 按标签筛选
+        function filterByTag(element) {
+            const tag = element.textContent;
+            
+            // 切换标签选中状态
+            if (currentTag === tag) {
+                currentTag = null;
+                element.classList.remove('bg-blue-100', 'text-blue-700');
+                element.classList.add('bg-gray-100', 'text-gray-700');
+            } else {
+                currentTag = tag;
+                currentCategory = '全部';
+                
+                // 重置分类按钮
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.textContent === '全部') {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // 更新标签按钮
+                document.querySelectorAll('.tag-badge').forEach(badge => {
+                    badge.classList.remove('bg-blue-100', 'text-blue-700');
+                    badge.classList.add('bg-gray-100', 'text-gray-700');
+                });
+                element.classList.remove('bg-gray-100', 'text-gray-700');
+                element.classList.add('bg-blue-100', 'text-blue-700');
+            }
+            
+            applyFilters();
+        }
+        
+        // 应用筛选
+        function applyFilters() {
+            const newsItems = document.querySelectorAll('.news-item');
+            let visibleCount = 0;
+            
+            newsItems.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const excerpt = item.querySelector('p').textContent.toLowerCase();
+                // 从 data 属性读取分类和标签
+                const category = item.getAttribute('data-category') || '';
+                const tagStr = item.getAttribute('data-tags') || '';
+                const tags = tagStr.split(',').map(t => t.trim());
+                
+                // 检查是否匹配所有筛选条件
+                const matchesSearch = !searchQuery || title.includes(searchQuery) || excerpt.includes(searchQuery);
+                const matchesCategory = currentCategory === '全部' || category === currentCategory;
+                const matchesTag = !currentTag || tags.includes(currentTag);
+                
+                if (matchesSearch && matchesCategory && matchesTag) {
+                    item.style.display = 'block';
+                    item.classList.add('fade-in');
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // 更新结果计数和显示筛选结果提示
+            const filterResult = document.getElementById('filterResult');
+            const filterText = document.getElementById('filterText');
+            const resultCount = document.getElementById('resultCount');
+            const noResults = document.getElementById('noResults');
+            
+            resultCount.textContent = visibleCount;
+            
+            if (searchQuery || currentCategory !== '全部' || currentTag) {
+                filterResult.classList.remove('hidden');
+                
+                let filterDesc = '';
+                if (searchQuery) filterDesc += `搜索"${searchQuery}"`;
+                if (currentCategory !== '全部') {
+                    if (filterDesc) filterDesc += ' + ';
+                    filterDesc += `分类"${currentCategory}"`;
+                }
+                if (currentTag) {
+                    if (filterDesc) filterDesc += ' + ';
+                    filterDesc += `标签"${currentTag}"`;
+                }
+                filterText.textContent = filterDesc;
+            } else {
+                filterResult.classList.add('hidden');
+            }
+            
+            // 显示/隐藏无结果提示
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+        
+        // 清除筛选
+        function clearFilter() {
+            document.getElementById('searchInput').value = '';
+            searchQuery = '';
+            currentCategory = '全部';
+            currentTag = null;
+            
+            // 重置所有按钮
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === '全部') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.tag-badge').forEach(badge => {
+                badge.classList.remove('bg-blue-100', 'text-blue-700');
+                badge.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            
+            // 显示所有资讯
+            document.querySelectorAll('.news-item').forEach(item => {
+                item.style.display = 'block';
+                item.classList.add('fade-in');
+            });
+            
+            // 隐藏筛选结果提示
+            document.getElementById('filterResult').classList.add('hidden');
+            document.getElementById('noResults').classList.add('hidden');
+        }
+        
+        // 返回顶部
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // 滚动监听 - 显示返回顶部按钮
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.remove('opacity-100', 'visible');
+                backToTop.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.querySelector('.glass').classList.add('shadow-lg');
+            } else {
+                nav.querySelector('.glass').classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
