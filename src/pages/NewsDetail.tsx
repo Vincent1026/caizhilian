@@ -4,7 +4,7 @@ import { ArrowLeft, Calendar, User, Eye, Heart, Share2, Bookmark } from 'lucide-
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
-import { CommentSection } from '@/components/CommentSection'
+import CommentSection from '@/components/CommentSection'
 import { mockNews } from '@/data/mockData'
 import { Comment } from '@/types'
 

@@ -194,9 +194,14 @@ export const mockReports: Report[] = [
   {
     id: '1',
     title: '2024年中国新材料产业白皮书',
+    summary: '全面梳理中国新材料产业发展现状、存在问题及未来趋势',
     description: '全面梳理中国新材料产业发展现状、存在问题及未来趋势，提供权威行业洞察。',
+    author: '材智链研究院',
+    date: '2024-01-10',
     publishDate: '2024-01-10',
     category: '综合报告',
+    tags: ['新材料', '白皮书', '产业分析'],
+    downloads: 1256,
     price: 2999,
     isFree: false,
     pages: 156,
@@ -205,9 +210,14 @@ export const mockReports: Report[] = [
   {
     id: '2',
     title: '先进金属材料市场分析报告',
+    summary: '深入分析先进金属材料的市场规模、竞争格局和发展前景',
     description: '深入分析先进金属材料的市场规模、竞争格局和发展前景。',
+    author: '材智链研究院',
+    date: '2024-01-05',
     publishDate: '2024-01-05',
     category: '细分市场',
+    tags: ['金属材料', '市场分析'],
+    downloads: 856,
     price: 1999,
     isFree: false,
     pages: 98,
@@ -216,9 +226,14 @@ export const mockReports: Report[] = [
   {
     id: '3',
     title: '新型复合材料技术发展报告',
+    summary: '详细介绍新型复合材料的技术路线、应用场景和产业化进程',
     description: '详细介绍新型复合材料的技术路线、应用场景和产业化进程。',
+    author: '材智链研究院',
+    date: '2024-01-01',
     publishDate: '2024-01-01',
     category: '技术报告',
+    tags: ['复合材料', '技术发展'],
+    downloads: 2341,
     isFree: true,
     pages: 76,
     fileSize: '7.6MB'
@@ -226,9 +241,14 @@ export const mockReports: Report[] = [
   {
     id: '4',
     title: '高性能聚合物材料行业调研',
+    summary: '针对高性能聚合物材料的市场需求、技术特点和投资机会进行分析',
     description: '针对高性能聚合物材料的市场需求、技术特点和投资机会进行分析。',
+    author: '材智链研究院',
+    date: '2023-12-25',
     publishDate: '2023-12-25',
     category: '细分市场',
+    tags: ['聚合物', '行业调研'],
+    downloads: 623,
     price: 1599,
     isFree: false,
     pages: 112,
@@ -237,9 +257,14 @@ export const mockReports: Report[] = [
   {
     id: '5',
     title: '新材料企业创新能力评价体系',
+    summary: '构建新材料企业创新能力评价指标体系，为行业评价提供参考',
     description: '构建新材料企业创新能力评价指标体系，为行业评价提供参考。',
+    author: '材智链研究院',
+    date: '2023-12-20',
     publishDate: '2023-12-20',
     category: '研究报告',
+    tags: ['创新能力', '评价体系'],
+    downloads: 1892,
     isFree: true,
     pages: 65,
     fileSize: '6.5MB'
@@ -256,7 +281,10 @@ export const mockCompanies: Company[] = [
     location: '北京',
     established: '2010',
     tags: ['高新技术企业', '专精特新', 'ISO9001认证'],
-    field: '先进复合材料'
+    field: '先进复合材料',
+    products: ['复合材料', '碳纤维', '树脂基复合材料'],
+    contacts: { phone: '010-12345678', email: 'info@zhongke.com' },
+    verified: true
   },
   {
     id: '2',
@@ -267,7 +295,10 @@ export const mockCompanies: Company[] = [
     location: '上海',
     established: '2015',
     tags: ['科研院所', '技术领先', '产学研合作'],
-    field: '纳米材料'
+    field: '纳米材料',
+    products: ['纳米涂层', '纳米粉体', '纳米催化剂'],
+    contacts: { phone: '021-87654321', email: 'contact@huaxin.com' },
+    verified: true
   },
   {
     id: '3',
@@ -278,7 +309,10 @@ export const mockCompanies: Company[] = [
     location: '深圳',
     established: '2008',
     tags: ['绿色制造', '环保认证', '可持续发展'],
-    field: '环保材料'
+    field: '环保材料',
+    products: ['环保涂料', '可降解材料', '再生材料'],
+    contacts: { phone: '0755-11112222', email: 'info@green.com' },
+    verified: true
   },
   {
     id: '4',
@@ -289,7 +323,10 @@ export const mockCompanies: Company[] = [
     location: '苏州',
     established: '2012',
     tags: ['特种材料', '军工配套', '质量认证'],
-    field: '特种材料'
+    field: '特种材料',
+    products: ['高温合金', '特种陶瓷', '耐磨材料'],
+    contacts: { phone: '0512-33334444', email: 'sales@jingong.com' },
+    verified: true
   },
   {
     id: '5',
@@ -300,7 +337,10 @@ export const mockCompanies: Company[] = [
     location: '杭州',
     established: '2018',
     tags: ['创新型', '初创企业', '技术驱动'],
-    field: '功能材料'
+    field: '功能材料',
+    products: ['智能材料', '传感材料', '形状记忆合金'],
+    contacts: { phone: '0571-55556666', email: 'info@innov.com' },
+    verified: false
   },
   {
     id: '6',
@@ -311,7 +351,10 @@ export const mockCompanies: Company[] = [
     location: '广州',
     established: '2005',
     tags: ['国际贸易', '供应链', '物流服务'],
-    field: '材料贸易'
+    field: '材料贸易',
+    products: ['进口材料', '出口服务', '供应链解决方案'],
+    contacts: { phone: '020-77778888', email: 'trade@global.com' },
+    verified: true
   }
 ]
 
@@ -322,9 +365,13 @@ export const mockAchievements: Achievement[] = [
     description: '成功研发出高强度石墨烯复合材料，抗拉强度达到国际领先水平。',
     type: '技术',
     organization: '中科新材料科技有限公司',
+    institution: '中科新材料科技有限公司',
     date: '2024-01-05',
-    status: '已认证',
+    status: 'transformed',
     category: '复合材料',
+    field: '复合材料',
+    researchers: ['张教授', '李博士'],
+    tags: ['石墨烯', '复合材料'],
     author: '中科新材料科技有限公司研发团队'
   },
   {
@@ -333,9 +380,14 @@ export const mockAchievements: Achievement[] = [
     description: '开发出一种环保型纳米涂层材料制备方法，获得国家发明专利授权。',
     type: '专利',
     organization: '华信纳米材料研究院',
+    institution: '华信纳米材料研究院',
     date: '2024-01-02',
-    status: '已认证',
+    status: 'transformed',
     category: '纳米材料',
+    field: '纳米材料',
+    researchers: ['王研究员'],
+    tags: ['纳米涂层', '专利'],
+    patentNumber: 'CN2024XXXXXX',
     author: '华信纳米材料研究院'
   },
   {
@@ -344,9 +396,13 @@ export const mockAchievements: Achievement[] = [
     description: '成功研制出可降解生物基复合材料，可用于环保包装领域。',
     type: '产品',
     organization: '绿色新材料集团',
+    institution: '绿色新材料集团',
     date: '2023-12-28',
-    status: '已认证',
+    status: 'transformed',
     category: '环保材料',
+    field: '环保材料',
+    researchers: ['陈博士', '刘工程师'],
+    tags: ['可降解', '生物基'],
     author: '绿色新材料集团研发中心'
   },
   {
@@ -355,9 +411,13 @@ export const mockAchievements: Achievement[] = [
     description: '开发出新型耐高温陶瓷基复合材料，可在1200℃环境下长期使用。',
     type: '技术',
     organization: '精工特种材料有限公司',
+    institution: '精工特种材料有限公司',
     date: '2023-12-20',
-    status: '待认证',
+    status: 'testing',
     category: '特种材料',
+    field: '特种材料',
+    researchers: ['赵总工'],
+    tags: ['耐高温', '陶瓷'],
     author: '精工特种材料有限公司'
   },
   {
@@ -366,9 +426,13 @@ export const mockAchievements: Achievement[] = [
     description: '研发出智能变色薄膜材料，可根据环境温度自动调节透光率。',
     type: '产品',
     organization: '创新材料科技股份公司',
+    institution: '创新材料科技股份公司',
     date: '2023-12-15',
-    status: '已认证',
+    status: 'transformed',
     category: '功能材料',
+    field: '功能材料',
+    researchers: ['孙博士'],
+    tags: ['智能材料', '薄膜'],
     author: '创新材料科技股份公司'
   }
 ]
@@ -379,12 +443,15 @@ export const mockExperts: Expert[] = [
     name: '张志刚',
     title: '首席科学家',
     organization: '中科院材料研究所',
+    institution: '中科院材料研究所',
     expertise: ['石墨烯材料', '纳米技术', '复合材料'],
+    fields: ['石墨烯材料', '纳米技术', '复合材料'],
     bio: '博士生导师，享受国务院特殊津贴专家，从事新材料研究30年，发表论文200余篇。',
     rating: 5.0,
+    reviewCount: 128,
     description: '博士生导师，享受国务院特殊津贴专家，从事新材料研究30年，发表论文200余篇。',
     education: '清华大学材料科学与工程博士',
-    experience: '30年',
+    achievements: ['国家科技进步奖', '教育部自然科学奖'],
     specialties: ['石墨烯材料', '纳米技术', '复合材料']
   },
   {
@@ -392,12 +459,15 @@ export const mockExperts: Expert[] = [
     name: '李美玲',
     title: '技术总监',
     organization: '华信纳米材料研究院',
+    institution: '华信纳米材料研究院',
     expertise: ['纳米材料', '表面工程', '涂层技术'],
+    fields: ['纳米材料', '表面工程', '涂层技术'],
     bio: '国家"万人计划"专家，在纳米材料应用领域有突出贡献，拥有专利50余项。',
     rating: 4.9,
+    reviewCount: 96,
     description: '国家"万人计划"专家，在纳米材料应用领域有突出贡献，拥有专利50余项。',
     education: '上海交通大学材料科学博士',
-    experience: '15年',
+    achievements: ['万人计划专家', '国家发明专利50余项'],
     specialties: ['纳米材料', '表面工程', '涂层技术']
   },
   {
@@ -405,12 +475,15 @@ export const mockExperts: Expert[] = [
     name: '王建国',
     title: '高级工程师',
     organization: '中科新材料科技有限公司',
+    institution: '中科新材料科技有限公司',
     expertise: ['复合材料', '结构材料', '材料检测'],
+    fields: ['复合材料', '结构材料', '材料检测'],
     bio: '拥有20年复合材料研发经验，主持多项国家级项目，获得国家科技进步奖。',
     rating: 4.8,
+    reviewCount: 75,
     description: '拥有20年复合材料研发经验，主持多项国家级项目，获得国家科技进步奖。',
     education: '北京科技大学材料工程硕士',
-    experience: '20年',
+    achievements: ['国家科技进步二等奖', '主持国家级项目5项'],
     specialties: ['复合材料', '结构材料', '材料检测']
   },
   {
@@ -418,12 +491,15 @@ export const mockExperts: Expert[] = [
     name: '陈思思',
     title: '研究员',
     organization: '绿色新材料集团',
+    institution: '绿色新材料集团',
     expertise: ['环保材料', '可降解材料', '绿色制造'],
+    fields: ['环保材料', '可降解材料', '绿色制造'],
     bio: '专注于环保新材料研究，在可降解材料领域有重要发现，发表论文100余篇。',
     rating: 4.7,
+    reviewCount: 58,
     description: '专注于环保新材料研究，在可降解材料领域有重要发现，发表论文100余篇。',
     education: '浙江大学高分子材料博士',
-    experience: '12年',
+    achievements: ['发表论文100余篇', '可降解材料专利10项'],
     specialties: ['环保材料', '可降解材料', '绿色制造']
   },
   {
@@ -431,12 +507,15 @@ export const mockExperts: Expert[] = [
     name: '刘伟',
     title: '教授',
     organization: '清华大学材料学院',
+    institution: '清华大学材料学院',
     expertise: ['功能材料', '智能材料', '材料设计'],
+    fields: ['功能材料', '智能材料', '材料设计'],
     bio: '长江学者特聘教授，在功能材料和智能材料领域有重要贡献，培养博士研究生50余名。',
     rating: 5.0,
+    reviewCount: 142,
     description: '长江学者特聘教授，在功能材料和智能材料领域有重要贡献，培养博士研究生50余名。',
     education: '清华大学材料科学与工程博士',
-    experience: '18年',
+    achievements: ['长江学者特聘教授', '培养博士生50余名'],
     specialties: ['功能材料', '智能材料', '材料设计']
   }
 ]
@@ -447,70 +526,100 @@ export const mockRequirements: Requirement[] = [
     title: '采购高强度碳纤维复合材料',
     description: '我司需要采购一批高强度碳纤维复合材料，用于航空部件制造，年需求量约50吨。',
     category: '碳纤维',
-    type: '需求',
+    type: 'demand',
     organization: '某航空航天公司',
+    company: '某航空航天公司',
     contact: '采购部',
+    phone: '010-12345678',
+    email: 'purchase@aerospace.com',
     deadline: '2024-03-31',
     status: 'open',
-    postDate: '2024-01-10'
+    date: '2024-01-10',
+    postDate: '2024-01-10',
+    tags: ['碳纤维', '航空']
   },
   {
     id: '2',
     title: '供应纳米银抗菌涂层材料',
     description: '我司专业生产纳米银抗菌涂层材料，可用于医疗器械、家居用品等领域。',
     category: '纳米材料',
-    type: '供应',
+    type: 'supply',
     organization: '某纳米材料公司',
+    company: '某纳米材料公司',
     contact: '销售部',
+    phone: '021-87654321',
+    email: 'sales@nano.com',
     status: 'open',
-    postDate: '2024-01-08'
+    date: '2024-01-08',
+    postDate: '2024-01-08',
+    tags: ['纳米材料', '抗菌']
   },
   {
     id: '3',
     title: '寻求环保型保温材料合作',
     description: '我司研发了一款新型环保保温材料，寻找合作伙伴进行产业化推广。',
     category: '保温材料',
-    type: '供应',
+    type: 'supply',
     organization: '某新材料公司',
+    company: '某新材料公司',
     contact: '技术部',
+    phone: '0755-11112222',
+    email: 'tech@newmaterial.com',
     deadline: '2024-02-28',
     status: 'open',
-    postDate: '2024-01-05'
+    date: '2024-01-05',
+    postDate: '2024-01-05',
+    tags: ['保温材料', '环保']
   },
   {
     id: '4',
     title: '采购高性能工程塑料粒子',
     description: '需要采购一批高性能工程塑料粒子，用于汽车零部件生产。',
     category: '工程塑料',
-    type: '需求',
+    type: 'demand',
     organization: '某汽车零部件公司',
+    company: '某汽车零部件公司',
     contact: '采购部',
+    phone: '0512-33334444',
+    email: 'purchase@auto.com',
     deadline: '2024-04-15',
     status: 'open',
-    postDate: '2024-01-03'
+    date: '2024-01-03',
+    postDate: '2024-01-03',
+    tags: ['工程塑料', '汽车']
   },
   {
     id: '5',
     title: '供应特种陶瓷材料',
     description: '专业生产特种陶瓷材料，包括氧化铝、氮化硅等，产品质量可靠。',
     category: '陶瓷材料',
-    type: '供应',
+    type: 'supply',
     organization: '某陶瓷材料公司',
+    company: '某陶瓷材料公司',
     contact: '销售部',
+    phone: '0571-55556666',
+    email: 'sales@ceramic.com',
     status: 'open',
-    postDate: '2024-01-01'
+    date: '2024-01-01',
+    postDate: '2024-01-01',
+    tags: ['陶瓷材料', '特种']
   },
   {
     id: '6',
-    title: '寻求材料测试服务',
-    description: '需要专业的材料测试机构为我司提供材料性能测试服务。',
-    category: '测试服务',
-    type: '需求',
-    organization: '某材料公司',
-    contact: '质检部',
-    deadline: '2024-03-31',
+    title: '需求石墨烯导热膜',
+    description: '需要采购石墨烯导热膜，用于电子设备散热，要求导热系数>1500W/mK。',
+    category: '石墨烯',
+    type: 'demand',
+    organization: '某电子公司',
+    company: '某电子公司',
+    contact: '研发部',
+    phone: '020-77778888',
+    email: 'rd@elec.com',
+    deadline: '2024-05-01',
     status: 'open',
-    postDate: '2023-12-28'
+    date: '2023-12-28',
+    postDate: '2023-12-28',
+    tags: ['石墨烯', '导热']
   }
 ]
 
@@ -520,12 +629,15 @@ export const mockEvents: Event[] = [
     title: '2024中国新材料产业高峰论坛',
     description: '汇聚行业专家学者，探讨新材料产业发展趋势，分享前沿技术和创新成果。',
     date: '2024-03-15',
+    time: '09:00-17:00',
     location: '北京国际会议中心',
     type: '论坛',
+    organizer: '材智链',
     capacity: 500,
     registered: 326,
     price: 2980,
     isFree: false,
+    tags: ['新材料', '论坛', '产业'],
     participants: 326
   },
   {
@@ -533,12 +645,15 @@ export const mockEvents: Event[] = [
     title: '先进复合材料技术研讨会',
     description: '聚焦先进复合材料在航空航天、汽车等领域的应用，邀请知名专家做专题报告。',
     date: '2024-02-28',
+    time: '14:00-18:00',
     location: '上海展览中心',
     type: '研讨会',
+    organizer: '复合材料学会',
     capacity: 200,
     registered: 145,
     price: 1680,
     isFree: false,
+    tags: ['复合材料', '研讨会'],
     participants: 145
   },
   {
@@ -546,12 +661,15 @@ export const mockEvents: Event[] = [
     title: '纳米材料应用技术培训',
     description: '面向企业技术人员，系统讲解纳米材料的制备、表征和应用技术。',
     date: '2024-03-20',
+    time: '09:00-12:00',
     location: '深圳科学馆',
     type: '培训',
+    organizer: '纳米材料协会',
     capacity: 50,
     registered: 38,
     price: 980,
     isFree: false,
+    tags: ['纳米材料', '培训'],
     participants: 38
   },
   {
@@ -559,25 +677,31 @@ export const mockEvents: Event[] = [
     title: '2024国际新材料博览会',
     description: '展示全球最新新材料产品和技术，促进国际交流与合作。',
     date: '2024-04-10',
-    location: '广州琶洲会展中心',
-    type: '展览',
-    capacity: 2000,
-    registered: 1234,
+    time: '09:00-17:00',
+    location: '广州进出口商品交易会展馆',
+    type: '博览会',
+    organizer: '国际展览公司',
+    capacity: 1000,
+    registered: 568,
     isFree: true,
-    participants: 1234
+    tags: ['博览会', '国际'],
+    participants: 568
   },
   {
     id: '5',
-    title: '绿色新材料产业发展大会',
-    description: '推动绿色新材料产业发展，探讨可持续发展路径。',
-    date: '2024-03-25',
+    title: '石墨烯产业创新大会',
+    description: '探讨石墨烯产业化路径，促进产学研合作，推动石墨烯产业高质量发展。',
+    date: '2024-05-18',
+    time: '08:30-17:30',
     location: '杭州国际博览中心',
-    type: '会议',
+    type: '大会',
+    organizer: '石墨烯联盟',
     capacity: 300,
-    registered: 198,
-    price: 2280,
+    registered: 210,
+    price: 1280,
     isFree: false,
-    participants: 198
+    tags: ['石墨烯', '创新'],
+    participants: 210
   }
 ]
 
@@ -600,7 +724,7 @@ export const menuItems = [
   { label: '联系我们', path: '/contact' }
 ]
 
-// 别名导出，方便搜索组件使用
+// 别名导出
 export const newsData = mockNews
 export const eventData = mockEvents
 export const companyData = mockCompanies

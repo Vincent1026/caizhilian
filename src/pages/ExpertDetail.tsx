@@ -121,7 +121,7 @@ export default function ExpertDetail() {
             <CardContent className="p-6">
               <h3 className="text-lg font-bold text-gray-900 mb-4">研究领域</h3>
               <div className="flex flex-wrap gap-2">
-                {expert.specialties.map(specialty => (
+                {(expert.specialties || expert.fields || []).map(specialty => (
                   <Badge key={specialty} variant="outline" className="border-blue-200 text-blue-700">
                     {specialty}
                   </Badge>
